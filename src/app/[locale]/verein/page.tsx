@@ -2,8 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import Link from 'next/link'
 import { SectionHeader } from '@/components/ui/SectionHeader'
-import { MapPin, Calendar, Users, ShieldCheck, ArrowRight, Landmark } from 'lucide-react'
-import { LSB } from '@/data/club'
+import { MapPin, Calendar, Users, ShieldCheck, ArrowRight } from 'lucide-react'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('verein.meta')
@@ -87,9 +86,6 @@ export default async function VereinPage() {
                   { icon: MapPin,      label: t('mission.infoStandort'),     value: t('mission.infoStandortValue') },
                   { icon: Users,       label: t('mission.infoMitglieder'),   value: '37+' },
                   { icon: ShieldCheck, label: t('mission.infoGemeinnuetzig'), value: '§60a AO' },
-                  ...(LSB.clubNumber
-                    ? [{ icon: Landmark, label: t('mission.infoLsb'), value: LSB.clubNumber }]
-                    : []),
                 ].map(item => (
                   <div key={item.label} className="card p-4 flex items-center gap-3">
                     <item.icon className="w-5 h-5 text-gold shrink-0" />

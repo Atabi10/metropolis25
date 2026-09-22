@@ -75,7 +75,7 @@ const timeline = [
   {
     year: 'Aug. 2026',
     label: 'Registrierung beim Landessportbund',
-    text: 'Im Anschluss an die Anerkennung wird SC Metropolis 25 Berlin e.V. im LSB-Service-Portal registriert. Der Verein führt seither die LSB-Vereinsnummer 13429.',
+    text: 'Im Anschluss an die Anerkennung wird SC Metropolis 25 Berlin e.V. im Service-Portal des Landessportbundes Berlin registriert — die Grundlage für Bestandsmeldung, Förderanträge und die Zusammenarbeit mit dem organisierten Sport in Berlin.',
     image: null,
     imageAlt: null,
   },

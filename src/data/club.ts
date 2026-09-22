@@ -49,15 +49,22 @@ export const SPORTING_ELIGIBILITY = {
  *   following return of the required form. NOT confirmed. Do not publish any
  *   wording suggesting the portal is fully set up until this flips to true.
  *
- * `clubNumber` — 13429. This is the authoritative LSB Vereinsnummer for
- *   SC Metropolis 25 Berlin e.V. and the single source of truth for it.
- *   Consumers still guard for null so the UI degrades safely if it is cleared.
+ * `clubNumber` — deliberately null, and it must stay null.
+ *   The LSB Vereinsnummer doubles as the Service-Portal username: the portal
+ *   login is the five-digit club number plus a suffix (e.g. 12345-001). This
+ *   repository is public, so storing it here would publish half of the
+ *   credential pair just as surely as putting it on a page would. It is also
+ *   of no use to a site visitor — the portal is not a public register.
+ *   The number lives in the club's own records and in the LSB portal.
+ *   If a public registration identifier is ever wanted on the site, use the
+ *   Vereinsregisternummer (Amtsgericht Charlottenburg), which is a genuine
+ *   public record.
  */
 export const LSB = {
   registered: true,
   registeredDate: '2026-08',
   portalAccessActive: false,
-  clubNumber: '13429' as string | null,
+  clubNumber: null as string | null,
   /** Annual statistics are filed through the portal in this window. */
   annualReportWindow: '01.12. – 15.01.',
 } as const
