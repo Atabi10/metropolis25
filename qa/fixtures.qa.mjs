@@ -8,6 +8,9 @@ import {
 } from '../src/data/fixtures.ts'
 
 const TODAY = new Date().toISOString().slice(0, 10)
+// Fußball.de league table, read 05.12.2026. Update this when results are added:
+// it is the independent cross-check that our per-match scores are right.
+const TABLE = { played: 8, goalsFor: 45, goalsAgainst: 9, points: 24 }
 const PUB = path.join(import.meta.dirname, '..', 'public')
 let fail = 0
 const t = (n, c, x = '') => { console.log(`[${c ? 'PASS' : 'FAIL'}] ${n}${x ? ' — ' + x : ''}`); if (!c) fail++ }
@@ -26,15 +29,39 @@ t('every finished fixture has a halfTime', fin.every(f => f.halfTime))
 t('every fixture has a match number', officialFixtures.every(f => f.matchNumber))
 t('no duplicate ids', new Set(officialFixtures.map(f => f.id)).size === officialFixtures.length)
 t('no duplicate Spielnummern', new Set(officialFixtures.map(f => f.matchNumber)).size === officialFixtures.length)
-t('only one Aimnation row', officialFixtures.filter(f => /Aimnation/.test(f.homeTeam + f.awayTeam)).length === 1)
+// Each league opponent is met at most twice (Hin- and Rückrunde).
+{
+  const counts = {}
+  for (const f of officialFixtures.filter(x => x.competitionType === 'league'))
+    counts[getOpponent(f)] = (counts[getOpponent(f)] || 0) + 1
+  const over = Object.entries(counts).filter(([, n]) => n > 2)
+  t('no league opponent appears more than twice', over.length === 0, JSON.stringify(over))
+}
 t('no unscheduled rows left', getUnscheduledOfficial().length === 0)
-t('no invented venue', officialFixtures.filter(f => !f.venue).length === 2,
-   officialFixtures.filter(f => !f.venue).map(f => f.id).join(', '))
-t('league goals reconcile with the Fußball.de table (14:2)',
-   fin.filter(f => f.competitionType === 'league').reduce((a, f) => a + us(f), 0) === 14 &&
-   fin.filter(f => f.competitionType === 'league').reduce((a, f) => a + them(f), 0) === 2)
-t('record is 3-0-0', (r => r.wins === 3 && r.draws === 0 && r.losses === 0)(getOfficialRecord()), JSON.stringify(getOfficialRecord()))
-t('latest result first', getOfficialResults()[0]?.date === '2026-09-14')
+// A venue is either fully recorded or absent — never half-invented.
+t('venue and address are recorded together',
+   officialFixtures.every(f => (!!f.venue) === (!!f.venueAddress)),
+   `${officialFixtures.filter(f => !f.venue).length} fixture(s) have no venue yet`)
+{
+  const lg = fin.filter(f => f.competitionType === 'league')
+  const gf = lg.reduce((a, f) => a + us(f), 0), ga = lg.reduce((a, f) => a + them(f), 0)
+  const pts = lg.reduce((a, f) => a + (us(f) > them(f) ? 3 : us(f) === them(f) ? 1 : 0), 0)
+  t('league record reconciles with the Fußball.de table',
+     lg.length === TABLE.played && gf === TABLE.goalsFor &&
+     ga === TABLE.goalsAgainst && pts === TABLE.points,
+     `ours ${lg.length}p ${gf}:${ga} ${pts}pts vs table ${TABLE.played}p ${TABLE.goalsFor}:${TABLE.goalsAgainst} ${TABLE.points}pts`)
+}
+{
+  const r = getOfficialRecord()
+  t('record is internally consistent',
+     r.played === fin.length && r.wins + r.draws + r.losses === r.played &&
+     r.goalsFor === fin.reduce((a, f) => a + us(f), 0) &&
+     r.goalsAgainst === fin.reduce((a, f) => a + them(f), 0),
+     JSON.stringify(r))
+}
+t('latest result first',
+   getOfficialResults()[0]?.date === fin.map(f => f.date).sort().at(-1),
+   getOfficialResults()[0]?.date)
 t('upcoming excludes played', getUpcomingOfficial().every(f => f.date > TODAY))
 t('next match resolves', !!getNextOfficialMatch(), `${getNextOfficialMatch()?.date} ${getNextOfficialMatch()?.homeTeam}`)
 

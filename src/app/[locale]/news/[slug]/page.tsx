@@ -390,7 +390,7 @@ const articles: Article[] = [
     publishedAt: '2025-12-15',
     body: [
       'SC Metropolis 25 ist transparent über seinen Weg. Hier ist der aktuelle Stand.',
-      'Erreicht: Vereinsgründung (November 2025), Eintragung ins Vereinsregister (Dezember 2025), Gemeinnützigkeit §60a AO (April 2026), Aufnahme in den offiziellen Berliner Spielbetrieb (Saison 2026/27), sportliche Förderungswürdigkeit anerkannt (29. August 2026), Registrierung beim Landessportbund Berlin, erstes offizielles Pflichtspiel terminiert (30. August 2026), 23 aktive Feldspieler.',
+      'Erreicht: Vereinsgründung (November 2025), Eintragung ins Vereinsregister (Dezember 2025), Gemeinnützigkeit §60a AO (April 2026), Aufnahme in den offiziellen Berliner Spielbetrieb (Saison 2026/27), sportliche Förderungswürdigkeit anerkannt (29. August 2026), Registrierung beim Landessportbund Berlin, erstes offizielles Pflichtspiel gewonnen (30. August 2026, 9:1), 23 aktive Feldspieler.',
       'In Bearbeitung: dauerhafte Trainings- und Heimspielstätte, Gewinnung eines Gründungspartners.',
       'Wir berichten weiter — ehrlich und transparent, auch dann, wenn etwas länger dauert als geplant.',
     ],

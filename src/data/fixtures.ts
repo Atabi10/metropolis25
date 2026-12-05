@@ -126,7 +126,8 @@ export const STAFFEL = { league: '667003', cup: '760059' } as const
  *
  * HOW TO RE-CHECK: the notice sits in a hidden node, so it does NOT appear in
  * document.body.innerText. Test document.documentElement.innerHTML instead, or
- * check the Staffel page directly. Confirmed still present on 16.09.2026.
+ * check the Staffel page directly — on 05.12.2026 the notice was gone from
+ * the team page but still present on the Staffel page, so the flag stays true.
  */
 export const SCHEDULE_IS_PROVISIONAL = true
 
@@ -134,49 +135,31 @@ export const SCHEDULE_IS_PROVISIONAL = true
 // OFFICIAL FIXTURES — SEASON 2026/27
 // ─────────────────────────────────────────────────────────────────────────────
 
+// Strictly chronological. Cup and league ties are interleaved by date — the QA
+// suite asserts this ordering, and the selectors sort on top of it.
 export const officialFixtures: Fixture[] = [
   {
     id: 'cup-2026-08-30-prenzlauer-berg',
-    date: '2026-08-30',
-    kickoff: '12:00',
-    competition: COMPETITIONS.cup,
-    competitionType: 'cup',
+    date: '2026-08-30', kickoff: '12:00',
+    competition: COMPETITIONS.cup, competitionType: 'cup',
     round: 'Qualifikationsrunde',
-    homeTeam: 'SC Metropolis 25',
-    awayTeam: 'SG Prenzlauer Berg FZ Kunst',
-    venue: 'BVB-Stadion',
-    pitch: 'Kunstrasen 2',
+    homeTeam: 'SC Metropolis 25', awayTeam: 'SG Prenzlauer Berg FZ Kunst',
+    venue: 'BVB-Stadion', pitch: 'Kunstrasen 2',
     venueAddress: 'Siegfriedstraße 71, 10365 Berlin',
     status: 'finished',
     result: { homeScore: 9, awayScore: 1 },
     halfTime: { homeScore: 4, awayScore: 0 },
     milestone: true,
-    matchNumber: '760059022',
-    staffelId: STAFFEL.cup,
+    matchNumber: '760059022', staffelId: STAFFEL.cup,
     source: 'fussball.de',
     sourceUrl: 'https://www.fussball.de/spiel/sc-metropolis-25-sg-prenzlauer-berg-fz-kunst/-/spiel/031I9RFUTK000000VS5489BUVVKNMR0J',
     lastVerified: '2026-08-31',
-    // Fußball.de renders the final score as images, so the numeric result is
-    // not machine-readable there. It is corroborated by the published half-time
-    // score of 4:0 and by nine goal minutes for M25 (3', 7', 13', 30', 51',
-    // 70', 80', 84', 89') against one for the opponent (71'). The club's own
-    // record of 9:1 therefore stands and takes precedence.
+    // Fußball.de obfuscates the final score; corroborated by the published
+    // half-time 4:0 and nine M25 goal minutes against one.
   },
-
-  // ── Bezirksliga Betrieb (Bezirksliga FZ) 2026/27 ───────────────────────────
-  // Staffel 667003. All eleven fixtures are now published on Fußball.de,
-  // including the Aimnation tie (13.12.2026), which was carried as
-  // `unscheduled` until 16.09.2026.
-  // Venues are recorded ONLY where Fußball.de publishes them — two are still
-  // blank and must stay blank until confirmed.
   {
     id: 'liga-2026-09-06-kontinental',
-    date: '2026-09-06',
-    // Kick-off corrected to 14:00 on 04.09.2026 on the chairman's confirmation.
-    // Fußball.de showed 10:00 when this row was researched on 31.08.2026 and its
-    // kick-off times are rendered as images, so the current published value
-    // could not be re-read. Re-verify once Fußball.de is readable again.
-    kickoff: '14:00',
+    date: '2026-09-06', kickoff: '14:00',
     competition: COMPETITIONS.league, competitionType: 'league',
     homeTeam: 'FC Kontinental', awayTeam: 'SC Metropolis 25',
     venue: 'Adlergestell NR1', pitch: 'Rasenplatz',
@@ -187,11 +170,8 @@ export const officialFixtures: Fixture[] = [
     matchNumber: '667003005', staffelId: STAFFEL.league,
     source: 'fussball.de',
     sourceUrl: 'https://www.fussball.de/spiel/fc-kontinental-sc-metropolis-25/-/spiel/031FVLLTAO000000VS5489BTVVG7L386',
-    lastVerified: '2026-09-16',
-    // Fußball.de obfuscates the final score in the DOM, so it is corroborated
-    // by the published half-time score of 0:10 and by ten M25 goal minutes
-    // (10', 14', 16', 25', 30', 34', 38', 39', 41', 44') with no goal recorded
-    // after the interval by either side. 1. Spieltag.
+    lastVerified: '2026-12-05',
+    // Ten M25 goal minutes, all before the interval; half-time 0:10.
   },
   {
     id: 'liga-2026-09-14-sfc-stern',
@@ -206,15 +186,9 @@ export const officialFixtures: Fixture[] = [
     matchNumber: '667003016', staffelId: STAFFEL.league,
     source: 'fussball.de',
     sourceUrl: 'https://www.fussball.de/spiel/sfc-stern-1900-sc-metropolis-25/-/spiel/031FVLLSOK000000VS5489BTVVG7L386',
-    lastVerified: '2026-09-16',
-    // Corroborated by the published half-time score of 0:2 and by the goal
-    // minutes: M25 36', 40', 64', 74' — SFC Stern 1900 60', 84'. 3. Spieltag.
+    lastVerified: '2026-12-05',
+    // M25 36', 40', 64', 74' — Stern 60', 84'.
   },
-
-  // ── Yec-Sports-Pokal, second tie ──────────────────────────────────────────
-  // Published by Fußball.de after the 9:1 qualifying win. Fußball.de shows no
-  // round label for this tie, so `round` is deliberately omitted rather than
-  // guessed.
   {
     id: 'cup-2026-09-23-urbanspor',
     date: '2026-09-23', kickoff: '20:00',
@@ -222,16 +196,16 @@ export const officialFixtures: Fixture[] = [
     homeTeam: 'NFC Urbanspor 361', awayTeam: 'SC Metropolis 25',
     venue: 'Maybachufer KR1', pitch: 'Kunstrasenplatz',
     venueAddress: 'Pflügerstr. 46, 12045 Berlin',
-    // NFC Urbanspor 361 is a team of NFC Rot-Weiss Berlin 1932 e.V. and has no
-    // mark of its own, so the parent club's crest is used. Supplied by the
-    // chairman on 16.09.2026. The source file was fully opaque on white; the
-    // background was keyed out by edge-connected flood fill so the crest's
-    // interior white (bear shield, diagonal band) is preserved.
+    status: 'finished',
+    result: { homeScore: 1, awayScore: 3 },
+    halfTime: { homeScore: 1, awayScore: 1 },
     opponentCrest: '/images/opponents/nfc-rot-weiss-berlin-1932.png',
-    status: 'scheduled', matchNumber: '760059024', staffelId: STAFFEL.cup,
+    matchNumber: '760059024', staffelId: STAFFEL.cup,
     source: 'fussball.de',
     sourceUrl: 'https://www.fussball.de/spiel/nfc-urbanspor-361-sc-metropolis-25/-/spiel/031VQSFHI0000000VS5489BUVSORQI22',
-    lastVerified: '2026-09-16',
+    lastVerified: '2026-12-05',
+    // Half-time 1:1. M25 9', 75', 83' — Urbanspor 37'.
+    // No further cup round published as at 05.12.2026.
   },
   {
     id: 'liga-2026-09-28-prenzlauer-berg',
@@ -240,33 +214,31 @@ export const officialFixtures: Fixture[] = [
     homeTeam: 'SG Prenzlauer Berg FZ Kunst', awayTeam: 'SC Metropolis 25',
     venue: 'Hanns-Eisler-Straße KR1', pitch: 'Kunstrasenplatz',
     venueAddress: 'Hanns-Eisler-Str. 91, 10409 Berlin',
-    status: 'scheduled', matchNumber: '667003022', staffelId: STAFFEL.league,
+    status: 'finished',
+    result: { homeScore: 2, awayScore: 6 },
+    halfTime: { homeScore: 2, awayScore: 2 },
+    matchNumber: '667003022', staffelId: STAFFEL.league,
     source: 'fussball.de',
     sourceUrl: 'https://www.fussball.de/spiel/sg-prenzlauer-berg-fz-kunst-sc-metropolis-25/-/spiel/031FVLLTP8000000VS5489BTVVG7L386',
-    lastVerified: '2026-08-31',
-  },
-  {
-    id: 'liga-2026-10-11-roter-sterni',
-    date: '2026-10-11', kickoff: '12:00',
-    competition: COMPETITIONS.league, competitionType: 'league',
-    homeTeam: 'SC Metropolis 25', awayTeam: 'Roter Sterni/Pfeffersport FZ',
-    // Venue not published by Fußball.de as at 31.08.2026 — do not infer one.
-    status: 'scheduled', matchNumber: '667003032', staffelId: STAFFEL.league,
-    source: 'fussball.de',
-    sourceUrl: 'https://www.fussball.de/spiel/sc-metropolis-25-roter-sterni-pfeffersport-fz/-/spiel/031FVLLS8S000000VS5489BTVVG7L386',
-    lastVerified: '2026-08-31',
+    lastVerified: '2026-12-05',
+    // M25 38', 40', 60', 62', 75', 76' — Prenzlauer Berg 21', 40'.
   },
   {
     id: 'liga-2026-10-25-goalgetters',
-    date: '2026-10-25', kickoff: '12:00',
+    date: '2026-10-25', kickoff: '11:15',
     competition: COMPETITIONS.league, competitionType: 'league',
     homeTeam: 'SC Metropolis 25', awayTeam: 'Goalgetters / BSC Rehberge',
     venue: 'BVB-Stadion', pitch: 'Kunstrasen 2',
     venueAddress: 'Siegfriedstraße 71, 10365 Berlin',
-    status: 'scheduled', matchNumber: '667003048', staffelId: STAFFEL.league,
+    status: 'finished',
+    result: { homeScore: 7, awayScore: 0 },
+    halfTime: { homeScore: 0, awayScore: 0 },
+    matchNumber: '667003048', staffelId: STAFFEL.league,
     source: 'fussball.de',
     sourceUrl: 'https://www.fussball.de/spiel/sc-metropolis-25-goalgetters-bsc-rehberge/-/spiel/031FVLLUJC000000VS5489BTVVG7L386',
-    lastVerified: '2026-08-31',
+    lastVerified: '2026-12-05',
+    // Goalless at the interval; seven M25 goals after it (49', 52', 61',
+    // 69', 84', 85', 88'). Kick-off moved to 11:15.
   },
   {
     id: 'liga-2026-11-01-welt-verein',
@@ -275,33 +247,48 @@ export const officialFixtures: Fixture[] = [
     homeTeam: 'Welt-Verein', awayTeam: 'SC Metropolis 25',
     venue: 'Hauffstraße KR1', pitch: 'Kunstrasenplatz',
     venueAddress: 'Hauffstr. 13–20, 10317 Berlin',
-    status: 'scheduled', matchNumber: '667003054', staffelId: STAFFEL.league,
+    status: 'finished',
+    result: { homeScore: 1, awayScore: 8 },
+    halfTime: { homeScore: 0, awayScore: 5 },
+    matchNumber: '667003054', staffelId: STAFFEL.league,
     source: 'fussball.de',
     sourceUrl: 'https://www.fussball.de/spiel/welt-verein-sc-metropolis-25/-/spiel/031FVLLUA8000000VS5489BTVVG7L386',
-    lastVerified: '2026-08-31',
+    lastVerified: '2026-12-05',
+    // M25 5', 12', 17', 19', 26', 62', 66', 89' — Welt-Verein 58'.
   },
   {
     id: 'liga-2026-11-08-berliner-star',
-    date: '2026-11-08', kickoff: '12:00',
+    date: '2026-11-08', kickoff: '11:00',
     competition: COMPETITIONS.league, competitionType: 'league',
     homeTeam: 'SC Berliner Star', awayTeam: 'SC Metropolis 25',
     venue: 'Adlergestell NR1', pitch: 'Rasenplatz',
     venueAddress: 'Adlergestell 105, 12439 Berlin',
-    status: 'scheduled', matchNumber: '667003061', staffelId: STAFFEL.league,
+    status: 'finished',
+    result: { homeScore: 1, awayScore: 4 },
+    halfTime: { homeScore: 0, awayScore: 3 },
+    matchNumber: '667003061', staffelId: STAFFEL.league,
     source: 'fussball.de',
     sourceUrl: 'https://www.fussball.de/spiel/sc-berliner-star-sc-metropolis-25/-/spiel/031FVLLS00000000VS5489BTVVG7L386',
-    lastVerified: '2026-08-31',
+    lastVerified: '2026-12-05',
+    // M25 9', 22', 31', 57' — Berliner Star 90'. Kick-off moved to 11:00.
   },
   {
     id: 'liga-2026-11-22-marzahn',
-    date: '2026-11-22', kickoff: '12:00',
+    date: '2026-11-21', kickoff: '14:00',
     competition: COMPETITIONS.league, competitionType: 'league',
     homeTeam: 'SC Metropolis 25', awayTeam: '1.FC Marzahn 94/KYN',
-    // Venue not published by Fußball.de as at 31.08.2026 — do not infer one.
-    status: 'scheduled', matchNumber: '667003069', staffelId: STAFFEL.league,
+    venue: 'BVB-Stadion', pitch: 'Kunstrasen 4',
+    venueAddress: 'Siegfriedstraße 71, 10365 Berlin',
+    status: 'finished',
+    result: { homeScore: 4, awayScore: 2 },
+    halfTime: { homeScore: 2, awayScore: 1 },
+    matchNumber: '667003069', staffelId: STAFFEL.league,
     source: 'fussball.de',
     sourceUrl: 'https://www.fussball.de/spiel/sc-metropolis-25-1fc-marzahn-94-kyn/-/spiel/031FVLLRRK000000VS5489BTVVG7L386',
-    lastVerified: '2026-08-31',
+    lastVerified: '2026-12-05',
+    // Moved from 22.11 to 21.11, 14:00. The id keeps the original date so
+    // existing links do not break.
+    // M25 12', 23', 76', 82' — Marzahn 25', 66'.
   },
   {
     id: 'liga-2026-11-29-falco-subbuteo',
@@ -310,10 +297,14 @@ export const officialFixtures: Fixture[] = [
     homeTeam: 'SC Falco Subbuteo II', awayTeam: 'SC Metropolis 25',
     venue: 'Poststadion KR2 (Dalia-Eiyakim-Platz)', pitch: 'Kunstrasenplatz',
     venueAddress: 'Lehrter Str. 59, 10557 Berlin',
-    status: 'scheduled', matchNumber: '667003075', staffelId: STAFFEL.league,
+    status: 'finished',
+    result: { homeScore: 1, awayScore: 2 },
+    halfTime: { homeScore: 0, awayScore: 2 },
+    matchNumber: '667003075', staffelId: STAFFEL.league,
     source: 'fussball.de',
     sourceUrl: 'https://www.fussball.de/spiel/sc-falco-subbuteo-ii-sc-metropolis-25/-/spiel/031FVLLRIS000000VS5489BTVVG7L386',
-    lastVerified: '2026-08-31',
+    lastVerified: '2026-12-05',
+    // M25 3', 44' — Falco Subbuteo 50'.
   },
   {
     id: 'liga-2026-12-06-stella-rossa',
@@ -322,28 +313,130 @@ export const officialFixtures: Fixture[] = [
     homeTeam: 'SC Metropolis 25', awayTeam: 'Stella Rossa/Roter Stern Berlin',
     venue: 'BVB-Stadion', pitch: 'Kunstrasen 2',
     venueAddress: 'Siegfriedstraße 71, 10365 Berlin',
-    status: 'scheduled', matchNumber: '667003081', staffelId: STAFFEL.league,
+    status: 'scheduled',
+    matchNumber: '667003081', staffelId: STAFFEL.league,
     source: 'fussball.de',
     sourceUrl: 'https://www.fussball.de/spiel/sc-metropolis-25-stella-rossa-roter-stern-berlin/-/spiel/031FVLLSLK000000VS5489BTVVG7L386',
-    lastVerified: '2026-08-31',
+    lastVerified: '2026-12-05',
   },
-
-  // Fußball.de published this tie in full on 16.09.2026. It was previously
-  // carried as `unscheduled` on the chairman's confirmation; this is the same
-  // row updated in place, not a duplicate. 13. Spieltag.
   {
     id: 'liga-2026-aimnation',
     date: '2026-12-13', kickoff: '12:00',
-    competition: COMPETITIONS.league,
-    competitionType: 'league',
-    homeTeam: 'SC Metropolis 25',
-    awayTeam: 'Aimnation',
+    competition: COMPETITIONS.league, competitionType: 'league',
+    homeTeam: 'SC Metropolis 25', awayTeam: 'Aimnation',
     venue: 'BVB-Stadion', pitch: 'Kunstrasen 4',
     venueAddress: 'Siegfriedstraße 71, 10365 Berlin',
-    status: 'scheduled', matchNumber: '667003087', staffelId: STAFFEL.league,
+    status: 'scheduled',
+    matchNumber: '667003087', staffelId: STAFFEL.league,
     source: 'fussball.de',
     sourceUrl: 'https://www.fussball.de/spiel/sc-metropolis-25-aimnation/-/spiel/031FVLLTM8000000VS5489BTVVG7L386',
-    lastVerified: '2026-09-16',
+    lastVerified: '2026-12-05',
+  },
+  {
+    id: 'liga-2026-10-11-roter-sterni',
+    date: '2027-01-10', kickoff: '12:00',
+    competition: COMPETITIONS.league, competitionType: 'league',
+    homeTeam: 'SC Metropolis 25', awayTeam: 'Roter Sterni/Pfeffersport FZ',
+    venue: 'BVB-Stadion', pitch: 'Kunstrasen 2',
+    venueAddress: 'Siegfriedstraße 71, 10365 Berlin',
+    status: 'scheduled',
+    matchNumber: '667003032', staffelId: STAFFEL.league,
+    source: 'fussball.de',
+    sourceUrl: 'https://www.fussball.de/spiel/sc-metropolis-25-roter-sterni-pfeffersport-fz/-/spiel/031FVLLS8S000000VS5489BTVVG7L386',
+    lastVerified: '2026-12-05',
+    // Postponed from 11.10.2026 to 10.01.2027; the venue, previously
+    // unpublished, is now confirmed. The id keeps the original date.
+  },
+  {
+    id: 'liga-2027-01-31-goalgetters',
+    date: '2027-01-31', kickoff: '14:30',
+    competition: COMPETITIONS.league, competitionType: 'league',
+    homeTeam: 'Goalgetters / BSC Rehberge', awayTeam: 'SC Metropolis 25',
+    venue: 'Stad.Rehberge KR/Otawistr.', pitch: 'Kunstrasenplatz',
+    venueAddress: 'Afrikanische Str., 13351 Berlin',
+    status: 'scheduled',
+    matchNumber: '667003098', staffelId: STAFFEL.league,
+    source: 'fussball.de',
+    sourceUrl: 'https://www.fussball.de/spiel/goalgetters-bsc-rehberge-sc-metropolis-25/-/spiel/031FVLM3G4000000VS5489BTVVG7L386',
+    lastVerified: '2026-12-05',
+  },
+  {
+    id: 'liga-2027-02-14-welt-verein',
+    date: '2027-02-14', kickoff: '12:00',
+    competition: COMPETITIONS.league, competitionType: 'league',
+    homeTeam: 'SC Metropolis 25', awayTeam: 'Welt-Verein',
+    venue: 'BVB-Stadion', pitch: 'Kunstrasen 2',
+    venueAddress: 'Siegfriedstraße 71, 10365 Berlin',
+    status: 'scheduled',
+    matchNumber: '667003104', staffelId: STAFFEL.league,
+    source: 'fussball.de',
+    sourceUrl: 'https://www.fussball.de/spiel/sc-metropolis-25-welt-verein/-/spiel/031FVLM350000000VS5489BTVVG7L386',
+    lastVerified: '2026-12-05',
+  },
+  {
+    id: 'liga-2027-02-28-prenzlauer-berg',
+    date: '2027-02-28', kickoff: '12:00',
+    competition: COMPETITIONS.league, competitionType: 'league',
+    homeTeam: 'SC Metropolis 25', awayTeam: 'SG Prenzlauer Berg FZ Kunst',
+    venue: 'BVB-Stadion', pitch: 'Kunstrasen 4',
+    venueAddress: 'Siegfriedstraße 71, 10365 Berlin',
+    status: 'scheduled',
+    matchNumber: '667003108', staffelId: STAFFEL.league,
+    source: 'fussball.de',
+    sourceUrl: 'https://www.fussball.de/spiel/sc-metropolis-25-sg-prenzlauer-berg-fz-kunst/-/spiel/031FVLM294000000VS5489BTVVG7L386',
+    lastVerified: '2026-12-05',
+  },
+  {
+    id: 'liga-2027-03-06-aimnation',
+    date: '2027-03-06', kickoff: '10:30',
+    competition: COMPETITIONS.league, competitionType: 'league',
+    homeTeam: 'Aimnation', awayTeam: 'SC Metropolis 25',
+    venue: 'Cornelius-Fredericks-Straße KR1', pitch: 'Kunstrasenplatz',
+    venueAddress: 'Cornelius-Fredericks-Str. 31, 13351 Berlin',
+    status: 'scheduled',
+    matchNumber: '667003116', staffelId: STAFFEL.league,
+    source: 'fussball.de',
+    sourceUrl: 'https://www.fussball.de/spiel/aimnation-sc-metropolis-25/-/spiel/031FVLM25K000000VS5489BTVVG7L386',
+    lastVerified: '2026-12-05',
+  },
+  {
+    id: 'liga-2027-03-14-kontinental',
+    date: '2027-03-14', kickoff: '12:00',
+    competition: COMPETITIONS.league, competitionType: 'league',
+    homeTeam: 'SC Metropolis 25', awayTeam: 'FC Kontinental',
+    venue: 'BVB-Stadion', pitch: 'Kunstrasen 4',
+    venueAddress: 'Siegfriedstraße 71, 10365 Berlin',
+    status: 'scheduled',
+    matchNumber: '667003122', staffelId: STAFFEL.league,
+    source: 'fussball.de',
+    sourceUrl: 'https://www.fussball.de/spiel/sc-metropolis-25-fc-kontinental/-/spiel/031FVLM1MC000000VS5489BTVVG7L386',
+    lastVerified: '2026-12-05',
+  },
+  {
+    id: 'liga-2027-04-18-sfc-stern',
+    date: '2027-04-18', kickoff: '12:00',
+    competition: COMPETITIONS.league, competitionType: 'league',
+    homeTeam: 'SC Metropolis 25', awayTeam: 'SFC Stern 1900',
+    venue: 'BVB-Stadion', pitch: 'Kunstrasen 4',
+    venueAddress: 'Siegfriedstraße 71, 10365 Berlin',
+    status: 'scheduled',
+    matchNumber: '667003144', staffelId: STAFFEL.league,
+    source: 'fussball.de',
+    sourceUrl: 'https://www.fussball.de/spiel/sc-metropolis-25-sfc-stern-1900/-/spiel/031FVLM0OG000000VS5489BTVVG7L386',
+    lastVerified: '2026-12-05',
+  },
+  {
+    id: 'liga-2027-04-25-stella-rossa',
+    date: '2027-04-25', kickoff: '15:00',
+    competition: COMPETITIONS.league, competitionType: 'league',
+    homeTeam: 'Stella Rossa/Roter Stern Berlin', awayTeam: 'SC Metropolis 25',
+    venue: 'Kokswiese KR1', pitch: 'Kunstrasenplatz',
+    venueAddress: 'Behmstr. 27-31, 13357 Berlin',
+    status: 'scheduled',
+    matchNumber: '667003154', staffelId: STAFFEL.league,
+    source: 'fussball.de',
+    sourceUrl: 'https://www.fussball.de/spiel/stella-rossa-roter-stern-berlin-sc-metropolis-25/-/spiel/031FVLM0JC000000VS5489BTVVG7L386',
+    lastVerified: '2026-12-05',
   },
 ]
 

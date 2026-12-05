@@ -72,3 +72,8 @@ spielervereinbarung*.js
 # and WhatsApp, not served by the site, so they stay out of the repo.
 # Deliberately NOT a blanket *.png rule — /public/images holds site assets.
 /M25_vs_FC_Kontinental_Matchday1.png
+
+# Sponsorship material. Kept here so it lives with the club's other files and
+# survives beyond a single Claude session, but not published: it carries
+# pricing and outreach notes meant for the board, not for the public repo.
+/Sponsoring/
