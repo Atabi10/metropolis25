@@ -273,6 +273,25 @@ export const officialFixtures: Fixture[] = [
     // M25 9', 22', 31', 57' — Berliner Star 90'. Kick-off moved to 11:00.
   },
   {
+    id: 'cup-2026-11-15-pichanga',
+    date: '2026-11-15', kickoff: '09:00',
+    competition: COMPETITIONS.cup, competitionType: 'cup',
+    round: 'Achtelfinale',
+    homeTeam: 'SC Metropolis 25', awayTeam: 'Pichanga FC',
+    venue: 'BVB-Stadion', pitch: 'Kunstrasen 4',
+    venueAddress: 'Siegfriedstraße 71, 10365 Berlin',
+    status: 'finished',
+    result: { homeScore: 1, awayScore: 3 },
+    halfTime: { homeScore: 0, awayScore: 2 },
+    matchNumber: '760059046', staffelId: STAFFEL.cup,
+    source: 'fussball.de',
+    sourceUrl: 'https://www.fussball.de/spiel/sc-metropolis-25-pichanga-fc/-/spiel/03291U098G000000VS5489BUVV5V31CI',
+    lastVerified: '2026-12-05',
+    // Half-time 0:2. Pichanga FC 4', 30', 48' — M25 75' (Strafstoßtor).
+    // The club's first defeat of the season and its exit from the
+    // Yec-Sports-Pokal at the last-16 stage.
+  },
+  {
     id: 'liga-2026-11-22-marzahn',
     date: '2026-11-21', kickoff: '14:00',
     competition: COMPETITIONS.league, competitionType: 'league',

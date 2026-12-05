@@ -204,3 +204,29 @@ What `status: 'unscheduled'` does:
 **When Fußball.de publishes it, edit this same entry** — set `date`, `kickoff`,
 `matchNumber` and `venue`, and change `status` to `'scheduled'`. Do not add a
 second row; that would duplicate the match.
+
+
+---
+
+## Cup ties are NOT all on the team page
+
+This caught us out on 05.12.2026. The Fußball.de **team page** fixture tables
+list the league programme and only some cup ties — the Achtelfinale against
+Pichanga FC on 15.11.2026 was played, lost 1:3, and appeared nowhere on it. We
+published a "ten wins from ten" record that was wrong by one defeat.
+
+**Always check the cup competition page separately.** Find it from the club
+page (`/verein/sc-metropolis-25-berlin/...`), which links the current
+competitions, rather than guessing the URL — a guessed URL returned "no M25 on
+this page" and produced a false all-clear.
+
+Yec-Sports-Pokal 2026/27:
+`https://www.fussball.de/spieltagsuebersicht/yec-sports-pokal-berlin-herren-freizeit-betrieb-verbandspokal-herren-freizeit-betrieb-saison2627-berlin/-/staffel/031HFP7418000000VS5489BTVVG7L386-C`
+
+The round name (Qualifikationsrunde, Achtelfinale, …) is a heading above the
+fixture row, not a field on the match page — read it from the competition page
+and put it in `round`.
+
+**Record cup exits.** A defeat belongs in the dataset exactly like a win. The
+`getOutcome()` helper and the result copy already handle losses; nothing needs
+to be hidden or softened.
